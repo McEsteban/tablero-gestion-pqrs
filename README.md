@@ -4,6 +4,7 @@ Tablero interactivo para analizar **Peticiones, Quejas, Reclamos y Sugerencias**
 tiempos de respuesta, cumplimiento de plazos y, sobre todo, **qué fallas de calidad afectan a qué productos**.
 Lee directamente el Excel que exporta el sistema de PQRS y se actualiza solo.
 
+[![Pruebas](https://github.com/McEsteban/tablero-gestion-pqrs/actions/workflows/pruebas.yml/badge.svg)](https://github.com/McEsteban/tablero-gestion-pqrs/actions/workflows/pruebas.yml)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.50+-FF4B4B?logo=streamlit&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-2-150458?logo=pandas&logoColor=white)
