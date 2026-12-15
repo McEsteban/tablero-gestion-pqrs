@@ -1,61 +1,63 @@
-# Tablero de Gestión de PQRS
+# Customer Cases Dashboard (PQRS)
 
-Tablero interactivo para analizar **Peticiones, Quejas, Reclamos y Sugerencias** de clientes: volumen, estados,
-tiempos de respuesta, cumplimiento de plazos y, sobre todo, **qué fallas de calidad afectan a qué productos**.
-Lee directamente el Excel que exporta el sistema de PQRS y se actualiza solo.
+Interactive dashboard to analyze customer **Requests, Complaints, Claims and Suggestions** (PQRS, by its Spanish acronym):
+volume, statuses, response times, deadline compliance and, above all, **which quality failures affect which products**.
+It reads the Excel file exported by the case management system directly and refreshes itself.
 
-[![Pruebas](https://github.com/McEsteban/tablero-gestion-pqrs/actions/workflows/pruebas.yml/badge.svg)](https://github.com/McEsteban/tablero-gestion-pqrs/actions/workflows/pruebas.yml)
+[![Tests](https://github.com/McEsteban/tablero-gestion-pqrs/actions/workflows/pruebas.yml/badge.svg)](https://github.com/McEsteban/tablero-gestion-pqrs/actions/workflows/pruebas.yml)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.50+-FF4B4B?logo=streamlit&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-2-150458?logo=pandas&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-gráficos%20interactivos-3F4F75?logo=plotly&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-interactive%20charts-3F4F75?logo=plotly&logoColor=white)
 
-<p align="center"><img src="docs/tablero.png" width="900" alt="Resumen general con datos ficticios"></p>
+<p align="center"><img src="docs/tablero.png" width="900" alt="Overview with fictitious data"></p>
 
-> Los datos incluidos son **100 % ficticios** y se generan con `data/generar_datos_demo.py`.
-> Ningún cliente, producto ni persona corresponde a la realidad.
+> The included data is **100% fictitious** and is generated with `data/generar_datos_demo.py`.
+> No customer, product or person corresponds to reality.
 
 ---
 
-## Qué muestra
+## What it shows
 
-| Sección | Contenido |
+| Section | Content |
 |---|---|
-| **Resumen general** | Total de casos, cerrados, abiertos, vencidos y unidades afectadas · casos por estado, tipo de solicitud, sede y tipo de solicitante · tendencia mensual y comparativo entre años. |
-| **Estados y tiempos** | Días promedio de clasificación, gestión y cierre · distribución por rangos (mismo día, 1–3, 4–7, 8–15, más de 15) · carga por proceso responsable. |
-| **Responsables** | Asignación por responsable del trámite y de la acción. |
-| **Calidad de producto** | Top de estándares incumplidos · consulta **por producto** (qué fallas tiene) o **por tipo de falla** (qué productos la presentan) · unidades afectadas · mapa de calor producto × falla. |
-| **Origen y ubicación** | Casos por canal (interno, telefónico, redes, correo) y por país y ciudad. |
-| **Datos** | Tabla completa filtrada con descarga en CSV. |
+| **Overview** | Total, closed, open and overdue cases and affected units · cases by status, request type, site and requester type · monthly trend and year-over-year comparison. |
+| **Statuses and times** | Average classification, handling and closing days · distribution by range (same day, 1–3, 4–7, 8–15, more than 15) · load by responsible process. |
+| **Case flow** | Assignment by case handler and by action owner. |
+| **Product quality** | Top failed standards · lookup **by product** (which failures it has) or **by failure type** (which products show it) · affected units · product × failure heat map. |
+| **By requester** | Failed standards by requester type and the products behind each main failure, in the weekly report format. |
+| **Channel and location** | Cases by channel (internal, phone, social media, email) and by country and city. |
+| **Data** | Full filtered table with CSV download. |
 
-Los filtros de la barra lateral (sede, estado, tipo de solicitud, proceso, rango de fechas) aplican a todo el tablero.
+The sidebar filters (site, status, request type, process, date range) apply to the whole dashboard.
 
 ---
 
-## Cómo ejecutarlo
+## How to run it
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate                 # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-streamlit run app/app.py               # abre http://localhost:8501
+streamlit run app/app.py               # opens http://localhost:8501
 ```
 
-El repositorio ya trae `data/pqrs_demo.xlsx`. Para generar otro juego de datos ficticios:
+The repository already includes `data/pqrs_demo.xlsx`. To generate another fictitious dataset:
 ```bash
 python data/generar_datos_demo.py --casos 5000 --semilla 7
 ```
 
-### Usarlo con datos reales
-Coloque el Excel exportado (`.xls` o `.xlsx`, con las mismas columnas) en `data/`. El tablero toma
-**el archivo más reciente** y se refresca cada 15 minutos (o con «🔄 Actualizar ahora»).
-El `.gitignore` impide subir a Git cualquier Excel de `data/` que no sea el de demostración.
+### Using it with real data
+Put the exported Excel file (`.xls` or `.xlsx`) in `data/`. Exports from the original Spanish-language system are
+accepted as they are: their headers are mapped to the English column names on load. The dashboard picks
+**the most recent file** and refreshes every 15 minutes (or with "🔄 Refresh now").
+The `.gitignore` prevents committing any Excel file in `data/` other than the demo one.
 
-## Pruebas
+## Tests
 ```bash
-pytest -q        # carga el tablero sin navegador y recorre todas sus opciones buscando errores
+pytest -q        # loads the dashboard headlessly and goes through every option looking for errors
 ```
 
 ---
 
-*Autor: Esteban Mayorga Castro*
+*Author: Esteban Mayorga Castro*
